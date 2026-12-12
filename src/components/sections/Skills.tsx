@@ -16,7 +16,7 @@ export default function Skills() {
               key={group.title.en}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.05, margin: '80px' }}
               transition={{ duration: 0.35, delay: idx * 0.08 }}
               className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 bg-white/70 dark:bg-slate-900/60"
             >

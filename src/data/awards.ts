@@ -127,6 +127,14 @@ export const awards: AwardItem[] = [
   },
   {
     rank: 'cert',
+    title: { tr: 'Python Programlama Dili', en: 'Python Programming Language' },
+    detail: { tr: 'BTK Akademi — Ekim 2026', en: 'BTK Akademi — October 2026' },
+    year: '2026',
+    badges: ['BTK', 'Python'],
+    link: null,
+  },
+  {
+    rank: 'cert',
     title: { tr: 'C# Programlama', en: 'C# Programming' },
     detail: { tr: 'BTK Akademi — Mart 2025', en: 'BTK Akademi — March 2025' },
     year: '2025',

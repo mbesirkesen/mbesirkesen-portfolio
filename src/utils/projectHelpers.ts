@@ -13,12 +13,17 @@ export function filterBySearch(projects: Project[], query: string, locale: Local
   })
 }
 
+export function projectCategories(project: Project): Category[] {
+  const extra = project.categories ?? []
+  return Array.from(new Set([project.category, ...extra]))
+}
+
 export function filterByCategory(
   projects: Project[],
   category: Category | 'all',
 ): Project[] {
   if (category === 'all') return projects
-  return projects.filter((p) => p.category === category)
+  return projects.filter((p) => projectCategories(p).includes(category))
 }
 
 export function sortProjects(

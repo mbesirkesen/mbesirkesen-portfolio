@@ -54,8 +54,8 @@ export const experienceItems: ExperienceItem[] = [
     period: { tr: 'Temmuz 2026 - Günümüz', en: 'Jul 2026 - Present' },
     title: { tr: 'Evatro Software - Full-Stack Intern', en: 'Evatro Software - Full-Stack Intern' },
     desc: {
-      tr: 'Java JSF, RichFaces, SQL Server ve React ile kurumsal full-stack web ve veritabanı geliştirme süreçlerinde görev alıyorum (Uzaktan).',
-      en: 'Working on enterprise full-stack web and database development with Java JSF, RichFaces, SQL Server, and React (Remote).',
+      tr: 'Java JSF, RichFaces, SQL Server ve React ile kurumsal full-stack web ve veritabanı geliştirme süreçlerinde görev alıyorum (Hibrit).',
+      en: 'Working on enterprise full-stack web and database development with Java JSF, RichFaces, SQL Server, and React (Hybrid).',
     },
     status: { tr: 'Devam Ediyor', en: 'Ongoing' },
     logo: '/logos/evatro.png',
@@ -86,7 +86,7 @@ export const experienceItems: ExperienceItem[] = [
     progress: 100,
   },
   {
-    period: { tr: 'Ocak 2026 - Haziran 2026', en: 'Jan 2026 - Jun 2026' },
+    period: { tr: 'Ocak 2026 - Temmuz 2026', en: 'Jan 2026 - Jul 2026' },
     title: { tr: 'DDYO - Mobil Geliştirici', en: 'DDYO - Mobile Developer' },
     desc: {
       tr: 'Fırat Üniversitesi Dijital Dönüşüm ve Yazılım Ofisi’nde yarı zamanlı Mobil Geliştirici; React Native ile kurumsal mobil uygulama geliştirme (Elazığ · Ofiste).',

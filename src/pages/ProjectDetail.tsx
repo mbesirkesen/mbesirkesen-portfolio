@@ -44,19 +44,19 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-20 text-center">
+      <section className="mx-auto max-w-3xl px-4 py-20 text-center">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
           {locale === 'tr' ? 'Proje bulunamadı' : 'Project not found'}
         </h1>
         <Link to="/projects" className="mt-8 inline-flex rounded-lg border px-4 py-2">
           {locale === 'tr' ? 'Projelere dön' : 'Back to projects'}
         </Link>
-      </main>
+      </section>
     )
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto max-w-5xl px-4 py-10">
       <Link to="/projects" className="inline-flex items-center text-sm font-medium text-violet-600">
         ← {locale === 'tr' ? 'Tüm projelere dön' : 'Back to all projects'}
       </Link>
@@ -201,6 +201,6 @@ export default function ProjectDetail() {
           )}
         </div>
       </motion.article>
-    </main>
+    </section>
   )
 }

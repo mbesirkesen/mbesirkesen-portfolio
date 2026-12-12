@@ -31,7 +31,7 @@ export default function ProjectList() {
               key={project.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.05, margin: '80px' }}
               transition={{ duration: 0.35, delay: idx * 0.08 }}
               className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 overflow-hidden hover:shadow-xl transition"
             >

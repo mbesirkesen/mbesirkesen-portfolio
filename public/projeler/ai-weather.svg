@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C4A6E"/>
+      <stop offset="0.5" stop-color="#0369A1"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#sky)"/>
+  <circle cx="920" cy="180" r="110" fill="#FDE68A" fill-opacity="0.9"/>
+  <circle cx="920" cy="180" r="140" fill="#FDE68A" fill-opacity="0.2"/>
+  <rect x="90" y="120" width="1020" height="510" rx="28" fill="#FFFFFF" fill-opacity="0.1" stroke="#BAE6FD" stroke-opacity="0.4"/>
+  <text x="140" y="260" fill="#F0F9FF" font-family="Georgia, serif" font-size="52" font-weight="700">AI Weather Assistant</text>
+  <text x="140" y="330" fill="#BAE6FD" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26">LangGraph autonomous weather agent</text>
+  <text x="140" y="400" fill="#E0F2FE" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">LangGraph · LangChain · RAG · Python</text>
+  <text x="140" y="490" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20">Intent routing · Live API · Observability</text>
+</svg>

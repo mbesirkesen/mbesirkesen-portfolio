@@ -20,7 +20,7 @@ export default function AwardsSection() {
               key={item.title.en}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.05, margin: '80px' }}
               transition={{ duration: 0.3, delay: idx * 0.06 }}
               className="rounded-xl border border-amber-200/70 dark:border-amber-700/50 p-4 bg-amber-50/60 dark:bg-amber-900/10"
             >

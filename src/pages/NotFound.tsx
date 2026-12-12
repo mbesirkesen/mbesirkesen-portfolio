@@ -14,7 +14,7 @@ export default function NotFound() {
   })
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-24 text-center space-y-5">
+    <section className="mx-auto max-w-3xl px-4 py-24 text-center space-y-5">
       <p className="text-sm font-medium text-cyan-600">404</p>
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
         {locale === 'tr' ? 'Sayfa bulunamadı' : 'Page not found'}
@@ -30,11 +30,11 @@ export default function NotFound() {
         </Link>
         <Link
           to="/projects"
-          className="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm"
+          className="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm text-slate-800 dark:text-slate-100"
         >
           {locale === 'tr' ? 'Projeler' : 'Projects'}
         </Link>
       </div>
-    </main>
+    </section>
   )
 }

@@ -50,6 +50,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: { tr: 'Haberleşme & IoT', en: 'Networking & IoT' },
-    items: ['ESP-NOW', 'MQTT', 'UDP/TCP', 'Gömülü C++', 'Arduino', 'C#', 'C'],
+    items: ['ESP-NOW', 'MQTT', 'UDP/TCP', 'Embedded C++', 'Arduino', 'C#', 'C'],
   },
 ]

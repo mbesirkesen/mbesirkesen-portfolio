@@ -4,7 +4,7 @@ export const projects: Project[] = [
   {
     id: 8,
     slug: 'parkceyiz',
-    title: { tr: 'Parkçeyiz', en: 'Parkceyiz' },
+    title: { tr: 'Parkçeyiz', en: 'Parkçeyiz' },
     subtitle: {
       tr: 'Uçtan uca e-ticaret / kurumsal platform — canlıda',
       en: 'End-to-end e-commerce / enterprise platform — live',
@@ -82,6 +82,7 @@ export const projects: Project[] = [
     tech: ['FastAPI', 'SQLite', 'SQLAlchemy', 'Gemini', 'SaaS'],
     year: 2026,
     category: 'ai',
+    categories: ['backend', 'ai'],
     featured: true,
     image: '/projeler/revixa.svg',
     links: {},
@@ -211,6 +212,7 @@ export const projects: Project[] = [
     tech: ['React', 'TypeScript', 'FastAPI', 'Gemma 4', 'SQLite', 'MLX'],
     year: 2026,
     category: 'ai',
+    categories: ['ai', 'backend', 'fullstack'],
     featured: true,
     image: '/projeler/provamusteri-1.png',
     gallery: [
@@ -227,8 +229,8 @@ export const projects: Project[] = [
     slug: 'dreamind',
     title: { tr: 'Dreamind', en: 'Dreamind' },
     subtitle: {
-      tr: 'Google Play yayındaki AI rüya analizi uygulaması (Backend & AI)',
-      en: 'AI dream analysis app on Google Play (Backend & AI)',
+      tr: "Google Play'de yayında olan AI rüya analizi uygulaması (Backend & AI)",
+      en: 'AI dream analysis app live on Google Play (Backend & AI)',
     },
     description: {
       tr: '2KAI ekibinde Dreamind projesinin backend ve AI tarafını geliştirdim; ürünü canlıya alma, yayın operasyonu ve Google Play süreçleriyle aktif olarak ilgilendim.',
@@ -265,6 +267,7 @@ export const projects: Project[] = [
     tech: ['FastAPI', 'React Native', 'Supabase', 'Neon PostgreSQL'],
     year: 2026,
     category: 'mobile',
+    categories: ['mobile', 'backend', 'ai'],
     featured: true,
     image: '/projeler/dreamind.png',
     links: { store: 'https://play.google.com/store/apps/details?id=com.ruyatabiri.ruya_tabiri_mobile' },
@@ -344,6 +347,7 @@ export const projects: Project[] = [
     tech: ['Python', 'FastAPI', 'RAG', 'ChromaDB', 'Groq'],
     year: 2026,
     category: 'ai',
+    categories: ['ai', 'backend'],
     featured: true,
     image: '/projeler/recipe-chatbot-1.png',
     gallery: [
@@ -392,7 +396,7 @@ export const projects: Project[] = [
     featured: false,
     image: '/projeler/agesa-city-1.png',
     gallery: ['/projeler/agesa-city-2.png', '/projeler/agesa-city-3.png'],
-    links: { source: 'https://github.com/mbesirkesen' },
+    links: {},
   },
   {
     id: 5,
@@ -429,8 +433,9 @@ export const projects: Project[] = [
     tech: ['LangGraph', 'LangChain', 'RAG', 'Python'],
     year: 2025,
     category: 'ai',
+    categories: ['ai', 'backend'],
     featured: false,
-    image: '/projeler/ai-weather.png',
+    image: '/projeler/ai-weather.svg',
     links: { source: 'https://github.com/mbesirkesen/ai-weather-assistant' },
   },
 ]

@@ -58,7 +58,7 @@ export default function Hero() {
             </Link>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm"
             >
               {locale === 'tr' ? 'Benimle İletişime Geç' : 'Get In Touch'} <Mail size={16} />
             </a>
@@ -69,7 +69,7 @@ export default function Hero() {
               href="https://linkedin.com/in/muhammed-besir-kesen"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               LinkedIn
             </a>
@@ -77,7 +77,7 @@ export default function Hero() {
               href="https://github.com/mbesirkesen"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               GitHub
             </a>
@@ -85,7 +85,7 @@ export default function Hero() {
               href="https://medium.com/@kesenmuhammedbesir"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
             >
               Medium
             </a>

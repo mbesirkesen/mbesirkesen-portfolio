@@ -19,6 +19,8 @@ export interface Project {
   tech: string[]
   year: number
   category: Category
+  /** Ek kategoriler; filtre `category` + `categories` birleşimine bakar */
+  categories?: Category[]
   featured: boolean
   image: string
   gallery?: string[]

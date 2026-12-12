@@ -9,6 +9,15 @@ import { usePageMeta } from '../hooks/usePageMeta'
 
 const categories: Array<Category | 'all'> = ['all', 'mobile', 'backend', 'iot', 'ai', 'fullstack']
 
+const categoryLabels: Record<Category | 'all', { tr: string; en: string }> = {
+  all: { tr: 'Tümü', en: 'All' },
+  mobile: { tr: 'Mobil', en: 'Mobile' },
+  backend: { tr: 'Backend', en: 'Backend' },
+  iot: { tr: 'IoT', en: 'IoT' },
+  ai: { tr: 'YZ / AI', en: 'AI' },
+  fullstack: { tr: 'Full-Stack', en: 'Full-Stack' },
+}
+
 export default function Projects() {
   const { locale } = useLocale()
   const [search, setSearch] = useState('')
@@ -46,10 +55,12 @@ export default function Projects() {
               key={c}
               onClick={() => setCategory(c)}
               className={`px-3 py-1.5 rounded-full text-sm ${
-                category === c ? 'bg-cyan-600 text-white' : 'bg-slate-100 dark:bg-slate-800'
+                category === c
+                  ? 'bg-cyan-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
               }`}
             >
-              {c}
+              {categoryLabels[c][locale]}
             </button>
           ))}
         </div>
