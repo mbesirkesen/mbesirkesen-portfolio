@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="kuruslaBg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#042F2E"/>
+      <stop offset="0.55" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="kuruslaCard" x1="88" y1="168" x2="1112" y2="612" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#kuruslaBg)"/>
+  <circle cx="1010" cy="140" r="210" fill="#10B981" fill-opacity="0.15"/>
+  <circle cx="190" cy="630" r="190" fill="#22D3EE" fill-opacity="0.14"/>
+  <rect x="88" y="168" width="1024" height="444" rx="28" fill="url(#kuruslaCard)" stroke="#34D399" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="136" y="206" width="230" height="34" rx="17" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="160" y="229" fill="#A7F3D0" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600">FINTECH WEB PLATFORM</text>
+  <text x="136" y="302" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" letter-spacing="-1">Kuruşla</text>
+  <text x="136" y="352" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="25" font-weight="500">Micro-Savings Fintech Startup Platform (TR / EN)</text>
+  <rect x="136" y="394" width="286" height="110" rx="18" fill="#042F2E" fill-opacity="0.55" stroke="#34D399" stroke-opacity="0.28"/>
+  <text x="164" y="432" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">FRAMEWORK</text>
+  <text x="164" y="476" fill="#6EE7B7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Next.js 16 + TS</text>
+  <rect x="448" y="394" width="296" height="110" rx="18" fill="#042F2E" fill-opacity="0.55" stroke="#22D3EE" stroke-opacity="0.28"/>
+  <text x="476" y="432" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">LOCALIZATION</text>
+  <text x="476" y="476" fill="#67E8F9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">TR / EN i18n</text>
+  <rect x="770" y="394" width="292" height="110" rx="18" fill="#042F2E" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <text x="798" y="432" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">SEO &amp; MOTION</text>
+  <text x="798" y="476" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">JSON-LD + UI</text>
+  <text x="136" y="568" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="20">Next.js 16  ·  React 19  ·  TypeScript  ·  Tailwind CSS v4  ·  Motion</text>
+</svg>

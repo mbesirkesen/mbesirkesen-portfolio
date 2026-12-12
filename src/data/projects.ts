@@ -141,7 +141,10 @@ export const projects: Project[] = [
     featured: true,
     image: '/projeler/gadanalam-1.jpg',
     gallery: ['/projeler/gadanalam-2.jpg', '/projeler/gadanalam-3.jpg'],
-    links: { demo: 'https://gadanalam.vercel.app/' },
+    links: {
+      demo: 'https://gadanalam.vercel.app/',
+      source: 'https://github.com/mbesirkesen/GakCoding',
+    },
   },
   {
     id: 6,
@@ -396,7 +399,7 @@ export const projects: Project[] = [
     featured: false,
     image: '/projeler/agesa-city-1.png',
     gallery: ['/projeler/agesa-city-2.png', '/projeler/agesa-city-3.png'],
-    links: {},
+    links: { source: 'https://github.com/mbesirkesen/AgesaCity-Frontend' },
   },
   {
     id: 5,
@@ -437,5 +440,206 @@ export const projects: Project[] = [
     featured: false,
     image: '/projeler/ai-weather.svg',
     links: { source: 'https://github.com/mbesirkesen/ai-weather-assistant' },
+  },
+  {
+    id: 10,
+    slug: 'verifiable-local-rag',
+    title: { tr: 'Verifiable Local RAG (Foundry)', en: 'Verifiable Local RAG (Foundry)' },
+    subtitle: {
+      tr: 'Kaynak göstermeden yanıt vermeyen çevrimdışı RAG sistemi — Microsoft Stajı',
+      en: 'Offline cite-or-refuse document QA system — Microsoft Internship',
+    },
+    description: {
+      tr: 'Microsoft AI Innovators Yaz Stajı kapsamında geliştirdiğim, harici API gerektirmeyen doğrulanabilir belge soru-cevap sistemi. Microsoft Foundry Local (Phi-4) ile hibrit arama (BM25 + vektör + rerank) yapar, her yanıta sayfa kaynağı ekler ve belgede olmayan bilgileri uydurmaz.',
+      en: 'A verifiable, offline document QA system built during the Microsoft AI Innovators Summer Internship with zero external API requirement. Uses Microsoft Foundry Local (Phi-4) with hybrid retrieval (BM25 + vectors + reranking), cites exact page sources, and refuses out-of-document claims.',
+    },
+    role: {
+      tr: 'AI Engineer Intern — Microsoft AI Innovators',
+      en: 'AI Engineer Intern — Microsoft AI Innovators',
+    },
+    problem: {
+      tr: 'Kurumsal belgelerde buluta veri göndermeden ve LLM halüsinasyonu üretmeden doğrulanabilir kaynaklı yanıtlar alma ihtiyacı.',
+      en: 'Need for verifiable, source-cited answers over private documents without sending data to the cloud or suffering LLM hallucinations.',
+    },
+    architecture: {
+      tr: [
+        'FastAPI backend + Türkçe web arayüzü',
+        'Foundry Local SDK (Phi-4-mini-instruct) + hash-384 yedek gömme motoru',
+        'pdfplumber ile metin ve tablo çıkarımı; anlamsal chunking',
+        'BM25 + kosinüs gömme + rerank hibrit arama ve çapraz belge reddi guardrail’leri',
+      ],
+      en: [
+        'FastAPI backend + Turkish web interface',
+        'Foundry Local SDK (Phi-4-mini-instruct) + hash-384 fallback embedding engine',
+        'pdfplumber text & table extraction with semantic chunking',
+        'BM25 + cosine embedding + rerank hybrid retrieval with cross-document refusal guardrails',
+      ],
+    },
+    outcomes: {
+      tr: [
+        'Cite-or-refuse doğrulama rozeti ile halüsinasyon engelleme',
+        'Çevrimdışı cihaz üzeri tam gizlilik',
+        'Açık kaynak yayın: local-rag-foundry',
+      ],
+      en: [
+        'Hallucination prevention via cite-or-refuse verification badges',
+        'Full on-device offline privacy',
+        'Open-sourced at local-rag-foundry',
+      ],
+    },
+    highlights: {
+      tr: [
+        '(Kaynak: dosya.pdf, Sayfa N) formatında sayfa bazlı kanıt',
+        'Çoklu belge tuzak sorularını reddetme koruması',
+        'Sayısal ve tablo sorularında çıkarımsal doğruluk',
+      ],
+      en: [
+        'Page-level citations formatted as (Kaynak: dosya.pdf, Sayfa N)',
+        'Mixed-domain trap question rejection',
+        'Extractive precision for tabular and numeric queries',
+      ],
+    },
+    tech: ['Python', 'FastAPI', 'Phi-4', 'Foundry Local', 'BM25', 'RAG'],
+    year: 2026,
+    category: 'ai',
+    categories: ['ai', 'backend'],
+    featured: false,
+    image: '/projeler/local-rag.svg',
+    links: { source: 'https://github.com/mbesirkesen/local-rag-foundry' },
+  },
+  {
+    id: 11,
+    slug: 'cinebot',
+    title: { tr: 'CineBot', en: 'CineBot' },
+    subtitle: {
+      tr: '5.000 filmde çok dilli semantik arama ve film öneri asistanı',
+      en: 'Multilingual semantic search and movie recommendation assistant',
+    },
+    description: {
+      tr: 'BTK Akademi LLM & Gelişmiş NLP Atölyesi sürecinde geliştirdiğim, Türkçe doğal dil cümlelerini 5.000 TMDB filmiyle anlamca eşleştiren semantik öneri asistanı. paraphrase-multilingual-MiniLM-L12-v2 ve FAISS vektör indeksiyle çalışır.',
+      en: 'A semantic movie recommendation assistant built during the BTK Akademi LLM & Advanced NLP Workshop, matching Turkish natural-language descriptions against 5,000 TMDB films using paraphrase-multilingual-MiniLM-L12-v2 embeddings and a FAISS index.',
+    },
+    role: {
+      tr: 'AI & Backend Developer',
+      en: 'AI & Backend Developer',
+    },
+    problem: {
+      tr: 'Anahtar kelime eşleşmesi yerine olay örgüsü, tema veya ruh haline göre film bulabilen ve yalnızca gerçek katalogdan öneri üreten bir asistan ihtiyacı.',
+      en: 'Need for a conversational recommender that finds movies by plot, theme, or mood instead of exact keywords while strictly grounding suggestions in the catalog.',
+    },
+    architecture: {
+      tr: [
+        'FastAPI API katmanı ve disk tabanlı kalıcı FAISS IndexFlatIP indeksi',
+        'paraphrase-multilingual-MiniLM-L12-v2 (384 boyut) çok dilli vektörler',
+        'Groq → Gemini → şablon sıralı LLM fallback ve halüsinasyon filtresi',
+        'Tür, minimum puan ve yıl filtreleri + tarayıcı sohbet kalıcılığı',
+      ],
+      en: [
+        'FastAPI backend with persistent disk-cached FAISS IndexFlatIP index',
+        'paraphrase-multilingual-MiniLM-L12-v2 (384-dim) multilingual embeddings',
+        'Groq → Gemini → template fallback chain with catalog grounding guardrails',
+        'Genre, minimum rating, and release year filters with browser chat persistence',
+      ],
+    },
+    outcomes: {
+      tr: [
+        '5.000 filmde tam (exact) kosinüs benzerliği araması',
+        'Takip sorularında yeniden arama açmadan yerel hesaplama',
+        'Spoiler korumalı özetler ve YouTube fragman arama linkleri',
+      ],
+      en: [
+        'Exact cosine similarity search across 5,000 TMDB titles',
+        'Follow-up analytical queries resolved directly from retrieved context',
+        'Spoiler-guarded plot toggles and YouTube trailer search links',
+      ],
+    },
+    highlights: {
+      tr: [
+        'Türkçe sorgu → İngilizce film özetleri arası çapraz dil anlamsal eşleşme',
+        'Katalog dışı film adı sızmasını engelleyen çıktı doğrulama',
+        'Kalıcı FAISS indeksi ile hızlı sunucu açılışı',
+      ],
+      en: [
+        'Cross-lingual semantic matching between Turkish queries and English summaries',
+        'Output verification blocking ungrounded movie titles',
+        'Fast startup via persisted FAISS vector index',
+      ],
+    },
+    tech: ['Python', 'FastAPI', 'FAISS', 'MiniLM', 'Groq', 'Gemini'],
+    year: 2026,
+    category: 'ai',
+    categories: ['ai', 'backend'],
+    featured: false,
+    image: '/projeler/cinebot.svg',
+    links: { source: 'https://github.com/mbesirkesen/CineBot' },
+  },
+  {
+    id: 12,
+    slug: 'kurusla',
+    title: { tr: 'Kuruşla Web Platformu', en: 'Kuruşla Web Platform' },
+    subtitle: {
+      tr: 'Çok dilli (TR/EN) mikro-birikim fintech web platformu — canlıda',
+      en: 'Bilingual (TR/EN) micro-savings fintech web platform — live',
+    },
+    description: {
+      tr: 'Günlük harcama davranışını mikro-birikim akışına dönüştüren fintech ürün vizyonunu anlatan, Next.js 16 ve React 19 ile geliştirilmiş çok dilli (TR/EN) startup web platformu.',
+      en: 'A bilingual (TR/EN) fintech startup web platform built with Next.js 16 and React 19, presenting a product vision that turns daily spending behavior into automated micro-savings.',
+    },
+    role: {
+      tr: 'Frontend & Full-Stack Developer',
+      en: 'Frontend & Full-Stack Developer',
+    },
+    problem: {
+      tr: 'Fintech ürün vizyonunu, gelir modelini ve yatırımcı/pilot iletişim akışlarını yüksek performanslı ve çok dilli bir web deneyimiyle sunma ihtiyacı.',
+      en: 'Need to present the fintech product vision, business model, and investor/pilot lead flows in a fast, bilingual web experience.',
+    },
+    architecture: {
+      tr: [
+        'Next.js 16 App Router ve React 19 + TypeScript',
+        'Sözlük tabanlı /tr ve /en i18n yönlendirme',
+        'Tailwind CSS v4, Framer Motion etkileşimleri ve next-themes',
+        'JSON-LD, sitemap ve event tracking katmanı',
+      ],
+      en: [
+        'Next.js 16 App Router with React 19 and TypeScript',
+        'Dictionary-driven /tr and /en i18n routing',
+        'Tailwind CSS v4, Framer Motion micro-interactions, and next-themes',
+        'JSON-LD SEO core, sitemap, and CTA event tracking layer',
+      ],
+    },
+    outcomes: {
+      tr: [
+        'Canlı Vercel yayını: agesaweb.vercel.app',
+        'Tam çok dilli ürün, hakkımızda ve yasal sayfa mimarisi',
+        'Yatırımcı & pilot odaklı CTA dönüşüm akışı',
+      ],
+      en: [
+        'Live Vercel deployment: agesaweb.vercel.app',
+        'Complete bilingual product, about, and legal page architecture',
+        'Investor & pilot lead-capture CTA flow',
+      ],
+    },
+    highlights: {
+      tr: [
+        'Next.js 16 App Router ile SEO ve performans odaklı yapı',
+        'Dinamik zaman çizelgesi ve akış animasyonları',
+        'Açık/koyu tema ve tam TR/EN yerelleştirme',
+      ],
+      en: [
+        'SEO and performance-oriented Next.js 16 App Router setup',
+        'Animated timeline and product flow visualizations',
+        'Light/dark theming with full TR/EN localization',
+      ],
+    },
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Motion'],
+    year: 2026,
+    category: 'fullstack',
+    categories: ['fullstack'],
+    featured: false,
+    image: '/projeler/kurusla.svg',
+    links: {
+      demo: 'https://agesaweb.vercel.app',
+      source: 'https://github.com/mbesirkesen/agesaweb',
+    },
   },
 ]

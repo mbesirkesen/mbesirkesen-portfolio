@@ -12,6 +12,7 @@ export default function ProjectDetail() {
   const project = projects.find((p) => p.slug === slug)
   const images = useMemo(() => (project ? [project.image, ...(project.gallery ?? [])] : []), [project])
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const activeImage = selectedImage && images.includes(selectedImage) ? selectedImage : images[0]
   const showCelebration = searchParams.get('celebrate') === '1'
   const confetti = useMemo(
     () =>
@@ -57,7 +58,7 @@ export default function ProjectDetail() {
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-10">
-      <Link to="/projects" className="inline-flex items-center text-sm font-medium text-violet-600">
+      <Link to="/projects" className="inline-flex items-center text-sm font-medium text-teal-700 dark:text-cyan-400 hover:underline">
         ← {locale === 'tr' ? 'Tüm projelere dön' : 'Back to all projects'}
       </Link>
 
@@ -65,7 +66,7 @@ export default function ProjectDetail() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="relative mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white/80 shadow-sm dark:border-slate-700 dark:bg-slate-900/70"
+        className="relative mt-6 overflow-hidden rounded-2xl border border-slate-300/75 bg-slate-50/90 shadow-sm dark:border-slate-700 dark:bg-slate-900/75"
       >
         {showCelebration && (
           <div className="pointer-events-none absolute inset-0 z-20">
@@ -84,7 +85,7 @@ export default function ProjectDetail() {
         <div className="w-full bg-slate-100 dark:bg-slate-800/60 px-2 md:px-4 py-2">
           <div className="w-full aspect-[16/10] md:aspect-[16/8] max-h-[72vh]">
             <img
-              src={selectedImage ?? images[0]}
+              src={activeImage}
               alt={project.title[locale]}
               className="w-full h-full object-contain"
             />
@@ -98,8 +99,8 @@ export default function ProjectDetail() {
                   key={img}
                   onClick={() => setSelectedImage(img)}
                   className={`rounded-md overflow-hidden border bg-slate-100 dark:bg-slate-800/60 p-1 transition ${
-                    (selectedImage ?? images[0]) === img
-                      ? 'border-cyan-500 ring-2 ring-cyan-400/50'
+                    activeImage === img
+                      ? 'border-teal-600 dark:border-cyan-500 ring-2 ring-teal-500/35 dark:ring-cyan-400/50'
                       : 'border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -115,11 +116,11 @@ export default function ProjectDetail() {
           </header>
 
           <section className="grid md:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 bg-white/60 dark:bg-slate-900/50">
+            <div className="rounded-xl border border-slate-200/90 dark:border-slate-700 p-4 bg-slate-100/70 dark:bg-slate-900/50">
               <h2 className="text-lg font-semibold">{locale === 'tr' ? 'Proje Problemi' : 'Project Problem'}</h2>
               <p className="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">{project.problem[locale]}</p>
             </div>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700 p-4 bg-white/60 dark:bg-slate-900/50">
+            <div className="rounded-xl border border-slate-200/90 dark:border-slate-700 p-4 bg-slate-100/70 dark:bg-slate-900/50">
               <h2 className="text-lg font-semibold">{locale === 'tr' ? 'Benim Rolüm' : 'My Role'}</h2>
               <p className="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">{project.role[locale]}</p>
             </div>
@@ -158,7 +159,10 @@ export default function ProjectDetail() {
             <h2 className="text-lg font-semibold">{locale === 'tr' ? 'Teknoloji yığını' : 'Tech stack'}</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.tech.map((item) => (
-                <span key={item} className="rounded-full border px-3 py-1 text-sm">
+                <span
+                  key={item}
+                  className="rounded-full border border-slate-300/80 dark:border-slate-700 bg-slate-100/85 dark:bg-slate-800/70 px-3 py-1 text-sm text-slate-700 dark:text-slate-200"
+                >
                   {item}
                 </span>
               ))}
@@ -172,7 +176,7 @@ export default function ProjectDetail() {
                   href={project.links.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-lg bg-cyan-600 text-white px-4 py-2 text-sm hover:bg-cyan-700"
+                  className="inline-flex items-center rounded-lg bg-gradient-to-r from-teal-700 to-cyan-800 hover:from-teal-800 hover:to-cyan-900 dark:from-cyan-600 dark:to-teal-600 text-white px-4 py-2 text-sm font-medium transition"
                 >
                   {locale === 'tr' ? 'Canlı Site' : 'Live Demo'}
                 </a>
@@ -182,7 +186,7 @@ export default function ProjectDetail() {
                   href={project.links.store}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-lg bg-cyan-600 text-white px-4 py-2 text-sm hover:bg-cyan-700"
+                  className="inline-flex items-center rounded-lg bg-gradient-to-r from-teal-700 to-cyan-800 hover:from-teal-800 hover:to-cyan-900 dark:from-cyan-600 dark:to-teal-600 text-white px-4 py-2 text-sm font-medium transition"
                 >
                   {locale === 'tr' ? 'Google Play Sayfası' : 'Google Play Page'}
                 </a>

@@ -127,13 +127,13 @@ export default function ContactForm() {
 
   if (submitSuccess) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
-        <p className="text-green-800 font-medium">
+      <div className="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl p-6 text-center">
+        <p className="text-emerald-800 dark:text-emerald-200 font-medium">
           {locale === 'tr' ? 'Mesajınız başarıyla gönderildi!' : 'Your message has been sent successfully!'}
         </p>
         <button
           onClick={() => setSubmitSuccess(false)}
-          className="mt-4 text-sm text-green-600 underline"
+          className="mt-4 text-sm text-teal-700 dark:text-cyan-400 underline"
         >
           {locale === 'tr' ? 'Yeni mesaj gönder' : 'Send another message'}
         </button>
@@ -144,7 +144,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl" noValidate>
       {submitError && (
-        <div className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 px-3.5 py-2.5 text-sm text-red-700 dark:text-red-200">
           {submitError}
         </div>
       )}
@@ -157,9 +157,9 @@ export default function ContactForm() {
           type="text"
           value={formData.name}
           onChange={(e) => handleChange('name', e.target.value)}
-          className={`w-full border rounded-xl px-3 py-2.5 ${
-            errors.name ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
-          } dark:bg-slate-800 dark:text-white`}
+          className={`w-full border rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-600/35 ${
+            errors.name ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'
+          } bg-white/80 dark:bg-slate-800 dark:text-white`}
           placeholder={locale === 'tr' ? 'Adınız Soyadınız' : 'Your full name'}
         />
         {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
@@ -174,9 +174,9 @@ export default function ContactForm() {
           type="email"
           value={formData.email}
           onChange={(e) => handleChange('email', e.target.value)}
-          className={`w-full border rounded-xl px-3 py-2.5 ${
-            errors.email ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
-          } dark:bg-slate-800 dark:text-white`}
+          className={`w-full border rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-600/35 ${
+            errors.email ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'
+          } bg-white/80 dark:bg-slate-800 dark:text-white`}
           placeholder="example@mail.com"
         />
         {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
@@ -190,9 +190,9 @@ export default function ContactForm() {
           id="subject"
           value={formData.subject}
           onChange={(e) => handleChange('subject', e.target.value)}
-          className={`w-full border rounded-xl px-3 py-2.5 ${
-            errors.subject ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
-          } dark:bg-slate-800 dark:text-white`}
+          className={`w-full border rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-600/35 ${
+            errors.subject ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'
+          } bg-white/80 dark:bg-slate-800 dark:text-white`}
         >
           <option value="">{locale === 'tr' ? 'Konu seçiniz...' : 'Select subject...'}</option>
           <option value="genel">{locale === 'tr' ? 'Genel' : 'General'}</option>
@@ -212,9 +212,9 @@ export default function ContactForm() {
           rows={5}
           value={formData.message}
           onChange={(e) => handleChange('message', e.target.value)}
-          className={`w-full border rounded-xl px-3 py-2.5 resize-y ${
-            errors.message ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
-          } dark:bg-slate-800 dark:text-white`}
+          className={`w-full border rounded-xl px-3 py-2.5 resize-y focus:outline-none focus:ring-2 focus:ring-teal-600/35 ${
+            errors.message ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'
+          } bg-white/80 dark:bg-slate-800 dark:text-white`}
           placeholder={locale === 'tr' ? 'Mesajınızı yazınız...' : 'Write your message...'}
         />
         {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
@@ -223,7 +223,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full md:w-auto px-6 bg-violet-600 text-white py-2.5 rounded-xl font-medium hover:bg-violet-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full md:w-auto px-6 bg-gradient-to-r from-teal-700 to-cyan-800 hover:from-teal-800 hover:to-cyan-900 dark:from-cyan-600 dark:to-teal-600 dark:hover:from-cyan-500 dark:hover:to-teal-500 text-white py-2.5 rounded-xl font-medium shadow-lg shadow-teal-900/15 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isSubmitting ? (locale === 'tr' ? 'Gönderiliyor...' : 'Sending...') : locale === 'tr' ? 'Gönder' : 'Send'}
       </button>

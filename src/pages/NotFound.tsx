@@ -15,7 +15,7 @@ export default function NotFound() {
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-24 text-center space-y-5">
-      <p className="text-sm font-medium text-cyan-600">404</p>
+      <p className="text-sm font-semibold text-teal-700 dark:text-cyan-400">404</p>
       <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
         {locale === 'tr' ? 'Sayfa bulunamadı' : 'Page not found'}
       </h1>
@@ -25,12 +25,15 @@ export default function NotFound() {
           : 'The page you are looking for does not exist or may have moved.'}
       </p>
       <div className="flex flex-wrap justify-center gap-3 pt-2">
-        <Link to="/" className="inline-flex rounded-lg bg-cyan-600 text-white px-4 py-2 text-sm hover:bg-cyan-700">
+        <Link
+          to="/"
+          className="inline-flex rounded-xl bg-gradient-to-r from-teal-700 to-cyan-800 hover:from-teal-800 hover:to-cyan-900 dark:from-cyan-600 dark:to-teal-600 text-white px-4 py-2 text-sm font-medium transition"
+        >
           {locale === 'tr' ? 'Ana sayfaya dön' : 'Back to home'}
         </Link>
         <Link
           to="/projects"
-          className="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm text-slate-800 dark:text-slate-100"
+          className="inline-flex rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/60 px-4 py-2 text-sm text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
         >
           {locale === 'tr' ? 'Projeler' : 'Projects'}
         </Link>
