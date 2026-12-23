@@ -6,11 +6,14 @@ import TiltCard from '../ui/TiltCard'
 
 export default function AwardsSection() {
   const { locale } = useLocale()
-  const preview = awards.filter((a) => a.rank === 'gold' || a.rank === 'silver' || a.rank === 'finalist').slice(0, 3)
+  const preview = awards
+    .filter((a) => a.rank === 'gold' || a.rank === 'silver' || a.rank === 'bronze' || a.rank === 'finalist')
+    .slice(0, 3)
 
   const rankBadge = (rank: string) => {
     if (rank === 'gold') return locale === 'tr' ? '🏆 1.lik' : '🏆 1st Place'
     if (rank === 'silver') return locale === 'tr' ? '🥈 2.lik' : '🥈 2nd Place'
+    if (rank === 'bronze') return locale === 'tr' ? '🥉 3.lük' : '🥉 3rd Place'
     return '🎖️ Finalist'
   }
 

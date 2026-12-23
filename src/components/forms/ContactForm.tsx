@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useLocale } from '../../i18n/LocaleContext'
+import { buildGeneralGmailUrl, buildGeneralMailto } from '../../data/freelance'
 
 interface ContactFormData {
   name: string
@@ -30,6 +31,18 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const onSelectSubject = (event: Event) => {
+      const subject = (event as CustomEvent<string>).detail
+      if (subject) {
+        setFormData((prev) => ({ ...prev, subject }))
+        setErrors((prev) => ({ ...prev, subject: undefined }))
+      }
+    }
+    window.addEventListener('select-contact-subject', onSelectSubject)
+    return () => window.removeEventListener('select-contact-subject', onSelectSubject)
+  }, [])
 
   function validate(data: ContactFormData): FormErrors {
     const newErrors: FormErrors = {}
@@ -144,8 +157,32 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl" noValidate>
       {submitError && (
-        <div className="rounded-xl border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 px-3.5 py-2.5 text-sm text-red-700 dark:text-red-200">
-          {submitError}
+        <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 space-y-2">
+          <p>{submitError}</p>
+          <div className="flex flex-wrap gap-3 pt-0.5">
+            <a
+              href={buildGeneralMailto(
+                locale,
+                formData.subject ? `Portfolio Inquiry - ${formData.subject}` : undefined,
+                `${formData.message}\n\n— ${formData.name} (${formData.email})`,
+              )}
+              className="underline font-semibold"
+            >
+              {locale === 'tr' ? 'Doğrudan E-posta ile Gönder →' : 'Send via Email App →'}
+            </a>
+            <a
+              href={buildGeneralGmailUrl(
+                locale,
+                formData.subject ? `Portfolio Inquiry - ${formData.subject}` : undefined,
+                `${formData.message}\n\n— ${formData.name} (${formData.email})`,
+              )}
+              target="_blank"
+              rel="noreferrer"
+              className="underline font-semibold"
+            >
+              {locale === 'tr' ? "Gmail'de Aç ↗" : 'Open in Gmail ↗'}
+            </a>
+          </div>
         </div>
       )}
       <div>
@@ -194,11 +231,12 @@ export default function ContactForm() {
             errors.subject ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'
           } bg-white/80 dark:bg-slate-800 dark:text-white`}
         >
-          <option value="">{locale === 'tr' ? 'Konu seçiniz...' : 'Select subject...'}</option>
-          <option value="genel">{locale === 'tr' ? 'Genel' : 'General'}</option>
-          <option value="destek">{locale === 'tr' ? 'Teknik Destek' : 'Technical Support'}</option>
-          <option value="oneri">{locale === 'tr' ? 'Öneri' : 'Suggestion'}</option>
-          <option value="isbirligi">{locale === 'tr' ? 'İş Birliği' : 'Collaboration'}</option>
+          <option value="">{locale === 'tr' ? 'Konu seçiniz...' : 'Select project or subject...'}</option>
+          <option value="ai-rag">{locale === 'tr' ? 'Özel AI Ajan / RAG Projesi' : 'Custom AI Agent / RAG Project'}</option>
+          <option value="web-frontend">{locale === 'tr' ? 'Modern Web Sitesi / Landing Page' : 'Modern Website / Landing Page'}</option>
+          <option value="fullstack-mvp">{locale === 'tr' ? 'Full-Stack SaaS / Mobil MVP' : 'Full-Stack SaaS / Mobile MVP'}</option>
+          <option value="isbirligi">{locale === 'tr' ? 'İş Birliği / Kariyer' : 'Collaboration / Engineering Role'}</option>
+          <option value="genel">{locale === 'tr' ? 'Genel' : 'General Inquiry'}</option>
         </select>
         {errors.subject && <p className="text-red-500 text-sm mt-1">{errors.subject}</p>}
       </div>
@@ -215,7 +253,11 @@ export default function ContactForm() {
           className={`w-full border rounded-xl px-3 py-2.5 resize-y focus:outline-none focus:ring-2 focus:ring-teal-600/35 ${
             errors.message ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'
           } bg-white/80 dark:bg-slate-800 dark:text-white`}
-          placeholder={locale === 'tr' ? 'Mesajınızı yazınız...' : 'Write your message...'}
+          placeholder={
+            locale === 'tr'
+              ? 'Projeniz, hedef teslim tarihiniz ve yaklaşık bütçeniz hakkında kısa bilgi yazabilirsiniz...'
+              : 'Share your project idea, target timeline, and approximate budget (if any)...'
+          }
         />
         {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message}</p>}
       </div>

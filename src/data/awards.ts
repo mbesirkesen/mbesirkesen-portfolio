@@ -1,5 +1,5 @@
 export type AwardItem = {
-  rank: 'gold' | 'silver' | 'finalist' | 'cert'
+  rank: 'gold' | 'silver' | 'bronze' | 'finalist' | 'cert'
   title: { tr: string; en: string }
   detail: { tr: string; en: string }
   year: string
@@ -56,6 +56,17 @@ export const awards: AwardItem[] = [
     year: '2025',
     badges: ['RAG', 'FastAPI', 'AI Workshop'],
     link: '/projects/recipe-chatbot',
+  },
+  {
+    rank: 'bronze',
+    title: { tr: 'Hackhane 02: AI Hack Night 3.lük', en: 'Hackhane 02: AI Hack Night 3rd Place' },
+    detail: {
+      tr: '56 katılımcı arasından 12.149 puanla 3.lük — 7 saatlik gece maratonunda blok optimizasyonu & on-chain adli analiz · Avalanche Team1 Türkiye & Fırat Blockchain',
+      en: '3rd out of 56 participants (12,149 pts) — real-time block optimization & on-chain forensic analysis in a 7-hour night marathon · Avalanche Team1 Türkiye & Firat Blockchain',
+    },
+    year: '2026',
+    badges: ['AI Hack Night', 'Avalanche', 'On-Chain Analysis'],
+    link: 'https://www.linkedin.com/feed/update/urn:li:activity:7540388647800496129/',
   },
   {
     rank: 'finalist',

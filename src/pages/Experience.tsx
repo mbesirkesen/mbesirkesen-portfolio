@@ -9,8 +9,8 @@ export default function Experience() {
     title: locale === 'tr' ? 'Deneyim | Muhammed Beşir Kesen' : 'Experience | Muhammed Beşir Kesen',
     description:
       locale === 'tr'
-        ? 'Microsoft, AgeSA, Evatro, DDYO, HSD Fırat ve DreaMind deneyimleri.'
-        : 'Experience at Microsoft, AgeSA, Evatro, DDYO, HSD Firat, and DreaMind.',
+        ? 'Fırat MYH, Evatro, Microsoft, AgeSA, HSD Fırat, DDYO ve DreaMind deneyimleri.'
+        : 'Experience at Fırat MYH, Evatro, Microsoft, AgeSA, HSD Firat, DDYO, and DreaMind.',
   })
   return (
     <section className="max-w-6xl mx-auto px-4 py-10 space-y-6">

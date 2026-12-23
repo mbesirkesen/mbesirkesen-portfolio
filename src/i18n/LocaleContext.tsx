@@ -9,10 +9,29 @@ type LocaleContextValue = {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null)
 
+function getLocaleFromUrl(): Locale | null {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const lang = params.get('lang')?.toLowerCase()
+    if (lang === 'tr' || lang === 'en') return lang
+  } catch {
+    // ignore URL parse errors
+  }
+  return null
+}
+
 function getInitialLocale(): Locale {
+  // 1. Explicit URL parameter (?lang=en or ?lang=tr) always wins for shareable links
+  const fromUrl = getLocaleFromUrl()
+  if (fromUrl) return fromUrl
+
+  // 2. Previous manual choice saved by the visitor
   const saved = localStorage.getItem('site-locale')
   if (saved === 'tr' || saved === 'en') return saved
-  return 'tr'
+
+  // 3. Auto-detect browser language so international visitors land directly in English
+  const browserLang = (navigator.language || '').toLowerCase()
+  return browserLang.startsWith('tr') ? 'tr' : 'en'
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -21,6 +40,16 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem('site-locale', locale)
     document.documentElement.lang = locale
+
+    try {
+      const url = new URL(window.location.href)
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', locale)
+        window.history.replaceState(null, '', url.toString())
+      }
+    } catch {
+      // ignore history update errors
+    }
   }, [locale])
 
   const value = useMemo(
@@ -43,4 +72,3 @@ export function useLocale() {
   }
   return ctx
 }
-

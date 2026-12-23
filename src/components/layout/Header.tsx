@@ -19,6 +19,7 @@ export default function Header() {
   const navLinks = [
     { to: '/', label: locale === 'tr' ? 'Ana Sayfa' : 'Home' },
     { to: '/projects', label: locale === 'tr' ? 'Projeler' : 'Projects' },
+    { to: '/services', label: locale === 'tr' ? 'Hizmetler' : 'Services' },
     { to: '/experience', label: locale === 'tr' ? 'Deneyim' : 'Experience' },
     { to: '/awards', label: locale === 'tr' ? 'Ödüller' : 'Awards' },
   ]
@@ -93,7 +94,7 @@ export default function Header() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             className="p-2"
-            aria-label="Menü"
+            aria-label={locale === 'tr' ? 'Menü' : 'Menu'}
             aria-expanded={menuOpen}
           >
             <span className="block w-6 h-0.5 bg-slate-600 dark:bg-slate-300 mb-1" />
@@ -132,7 +133,7 @@ export default function Header() {
               onClick={toggleLocale}
               className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-100 text-sm"
             >
-              Dil: {locale.toUpperCase()}
+              {locale === 'tr' ? 'Dil' : 'Lang'}: {locale.toUpperCase()}
             </button>
             <button
               type="button"

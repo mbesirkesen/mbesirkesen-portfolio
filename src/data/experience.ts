@@ -21,34 +21,15 @@ export type ExperienceItem = {
 /** Kaynak: LinkedIn Deneyim + CV */
 export const experienceItems: ExperienceItem[] = [
   {
-    period: { tr: 'Eylül 2025 - Günümüz', en: 'Sep 2025 - Present' },
-    title: { tr: 'HSD Fırat - Core Team Member', en: 'HSD Firat - Core Team Member' },
+    period: { tr: 'Aralık 2026 - Günümüz', en: 'Dec 2026 - Present' },
+    title: { tr: 'Fırat MYH - Proje Komitesi Lideri', en: 'Fırat MYH - Project Committee Lead' },
     desc: {
-      tr: 'Huawei Student Developers Fırat Core Team üyesi. Organizasyon, içerik ve sponsorluk tarafında aktif katkı.',
-      en: 'Huawei Student Developers Firat Core Team member. Active contribution across events, content, and sponsorship.',
+      tr: 'T.C. Savunma Sanayii Başkanlığı (SSB) ve Savunma Sanayii Akademi çatısındaki Fırat Üniversitesi Milli Yetkinlik Hamlesi (MYH) Öğrenci Topluluğu’nda Proje Komitesi Lideri olarak öğrenci proje planlama, teknik koordinasyon ve ekip süreçlerini yönetiyorum (Elazığ · Hibrit).',
+      en: 'Leading the Project Committee at the Fırat University Milli Yetkinlik Hamlesi (MYH) Student Community (under SSB / Savunma Sanayii Akademi), overseeing student project planning, technical coordination, and team collaboration (Elazığ · Hybrid).',
     },
     status: { tr: 'Devam Ediyor', en: 'Ongoing' },
-    logo: '/logos/hsd-firat.png',
-    org: { tr: 'HSD Fırat Üniversitesi', en: 'HSD Firat University' },
-    roles: [
-      {
-        title: { tr: 'Medium Komitesi Üyesi', en: 'Medium Committee Member' },
-        period: { tr: 'Eylül 2026 - Günümüz', en: 'Sep 2026 - Present' },
-        desc: {
-          tr: 'İçerik ve yayın tarafında Medium komitesi üyeliği; Sektör X AI canlı yayın moderatörlüğü.',
-          en: 'Medium committee membership on content and publishing; hosting Sektör X AI live sessions.',
-        },
-        current: true,
-      },
-      {
-        title: { tr: 'Etkinlik Sponsorluk Üyesi', en: 'Event Sponsorship Member' },
-        period: { tr: 'Eylül 2025 - Eylül 2026', en: 'Sep 2025 - Sep 2026' },
-        desc: {
-          tr: 'Visionfest-II (400+ katılımcı) organizasyonu ve Malatya Teknoloji ve Yenilik Zirvesi sponsorluk komitesi (Elazığ · Hibrit).',
-          en: 'Visionfest-II (400+ attendees) organization and sponsorship committee for the Malatya Technology & Innovation Summit (Elazig · Hybrid).',
-        },
-      },
-    ],
+    logo: '/logos/myh-firat.png',
+    org: { tr: 'Fırat Üniversitesi MYH', en: 'Fırat University MYH' },
   },
   {
     period: { tr: 'Temmuz 2026 - Günümüz', en: 'Jul 2026 - Present' },
@@ -60,6 +41,37 @@ export const experienceItems: ExperienceItem[] = [
     status: { tr: 'Devam Ediyor', en: 'Ongoing' },
     logo: '/logos/evatro.png',
     org: { tr: 'Evatro Software', en: 'Evatro Software' },
+  },
+  {
+    period: { tr: 'Eylül 2025 - Aralık 2026', en: 'Sep 2025 - Dec 2026' },
+    title: { tr: 'HSD Fırat - Core Team Member', en: 'HSD Firat - Core Team Member' },
+    desc: {
+      tr: 'Huawei Student Developers Fırat Core Team üyesi. Organizasyon, içerik ve sponsorluk tarafında aktif katkı.',
+      en: 'Huawei Student Developers Firat Core Team member. Active contribution across events, content, and sponsorship.',
+    },
+    status: { tr: 'Tamamlandı', en: 'Completed' },
+    logo: '/logos/hsd-firat.png',
+    org: { tr: 'HSD Fırat Üniversitesi', en: 'HSD Firat University' },
+    progress: 100,
+    roles: [
+      {
+        title: { tr: 'Medium Yazarı', en: 'Medium Writer' },
+        period: { tr: 'Eylül 2026 - Aralık 2026', en: 'Sep 2026 - Dec 2026' },
+        desc: {
+          tr: 'Huawei Student Developers Türkiye Medium yayınında teknik makaleler ve Sektör X AI canlı yayın moderatörlüğü.',
+          en: 'Writing technical articles on Medium under Huawei Student Developers Türkiye and hosting Sektör X AI live sessions.',
+        },
+        current: false,
+      },
+      {
+        title: { tr: 'Etkinlik & Sponsorluk Üyesi', en: 'Core Team Member - Event & Sponsorship' },
+        period: { tr: 'Eylül 2025 - Eylül 2026', en: 'Sep 2025 - Sep 2026' },
+        desc: {
+          tr: 'Visionfest-II (400+ katılımcı) organizasyonu ve Malatya Teknoloji ve Yenilik Zirvesi sponsorluk komitesi (Elazığ · Hibrit).',
+          en: 'Organized Visionfest-II (400+ attendees) and served on the sponsorship committee for the Malatya Technology & Innovation Summit (Elazığ · Hybrid).',
+        },
+      },
+    ],
   },
   {
     period: { tr: 'Ağustos 2026 - Eylül 2026', en: 'Aug 2026 - Sep 2026' },

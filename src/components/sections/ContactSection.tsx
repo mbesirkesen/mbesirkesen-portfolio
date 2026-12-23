@@ -4,6 +4,7 @@ import { Check, Copy, Mail, MapPin } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from '../ui/SocialIcons'
 import ContactForm from '../forms/ContactForm'
 import { useLocale } from '../../i18n/LocaleContext'
+import { FREELANCE_LINKS } from '../../data/freelance'
 
 const EMAIL = 'kesenmuhammedbesir@gmail.com'
 
@@ -30,15 +31,17 @@ export default function ContactSection() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-teal-700/25 dark:border-emerald-700/70 bg-teal-700/10 dark:bg-emerald-950/50 px-3 py-1 text-xs font-medium text-teal-900 dark:text-emerald-200 mb-3">
               <span className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-              {locale === 'tr' ? 'İş birliği ve yeni fırsatlara açık' : 'Open to collaborations & roles'}
+              {locale === 'tr'
+                ? 'Freelance projelere ve yeni fırsatlara açık'
+                : 'Available for freelance projects & roles'}
             </span>
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
               {locale === 'tr' ? 'İletişim' : 'Contact'}
             </h2>
             <p className="text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               {locale === 'tr'
-                ? 'Yapay zekâ, full-stack ürün geliştirme, iş birliği ve kariyer odaklı görüşmeler için bana doğrudan ulaşabilirsiniz.'
-                : 'Reach out directly for AI engineering, full-stack product collaborations, or career opportunities.'}
+                ? 'Özel AI/RAG projeleri, Next.js web siteleri, SaaS MVP geliştirme veya kariyer görüşmeleri için ulaşabilirsiniz. Genellikle 24 saat içinde dönüş yapıyorum.'
+                : 'Reach out for custom AI/RAG builds, Next.js websites, SaaS MVPs, or engineering roles. Typical response time is under 24 hours.'}
             </p>
           </div>
 
@@ -101,6 +104,36 @@ export default function ContactSection() {
               >
                 <GitHubIcon size={14} /> GitHub
               </a>
+              {FREELANCE_LINKS.fiverr && (
+                <a
+                  href={FREELANCE_LINKS.fiverr}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700/12 dark:bg-cyan-950/60 text-xs font-semibold text-teal-800 dark:text-cyan-300 hover:opacity-85 transition"
+                >
+                  Fiverr ↗
+                </a>
+              )}
+              {FREELANCE_LINKS.contra && (
+                <a
+                  href={FREELANCE_LINKS.contra}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700/12 dark:bg-cyan-950/60 text-xs font-semibold text-teal-800 dark:text-cyan-300 hover:opacity-85 transition"
+                >
+                  Contra ↗
+                </a>
+              )}
+              {FREELANCE_LINKS.upwork && (
+                <a
+                  href={FREELANCE_LINKS.upwork}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700/12 dark:bg-cyan-950/60 text-xs font-semibold text-teal-800 dark:text-cyan-300 hover:opacity-85 transition"
+                >
+                  Upwork ↗
+                </a>
+              )}
             </div>
           </div>
         </div>

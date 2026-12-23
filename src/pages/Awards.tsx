@@ -15,13 +15,14 @@ export default function Awards() {
         : 'Hackathon wins, certificates, and international program achievements.',
   })
   const firstPlaces = awards.filter((a) => a.rank === 'gold').length
-  const secondPlaces = awards.filter((a) => a.rank === 'silver').length
+  const podiumOthers = awards.filter((a) => a.rank === 'silver' || a.rank === 'bronze').length
   const finalists = awards.filter((a) => a.rank === 'finalist').length
   const certs = awards.filter((a) => a.rank === 'cert').length
 
   const rankStyles: Record<string, string> = {
     gold: 'border-amber-300/80 dark:border-amber-600/70 bg-amber-50/60 dark:bg-amber-950/20',
     silver: 'border-slate-300/85 dark:border-slate-500/70 bg-slate-100/80 dark:bg-slate-800/45',
+    bronze: 'border-orange-300/80 dark:border-orange-700/60 bg-orange-50/55 dark:bg-orange-950/20',
     finalist: 'border-slate-300/85 dark:border-slate-600/70 bg-slate-50/85 dark:bg-slate-900/40',
     cert: 'border-teal-700/20 dark:border-cyan-700/60 bg-slate-50/85 dark:bg-cyan-950/20',
   }
@@ -29,6 +30,7 @@ export default function Awards() {
   const rankLabel = (rank: string) => {
     if (rank === 'gold') return locale === 'tr' ? 'Birincilik' : '1st Place'
     if (rank === 'silver') return locale === 'tr' ? 'İkincilik' : '2nd Place'
+    if (rank === 'bronze') return locale === 'tr' ? 'Üçüncülük' : '3rd Place'
     if (rank === 'cert') return locale === 'tr' ? 'Sertifika' : 'Certificate'
     return locale === 'tr' ? 'Finalist' : 'Finalist'
   }
@@ -36,6 +38,7 @@ export default function Awards() {
   const rankIcon = (rank: string) => {
     if (rank === 'gold') return '🏆'
     if (rank === 'silver') return '🥈'
+    if (rank === 'bronze') return '🥉'
     if (rank === 'cert') return '📜'
     return '🎖️'
   }
@@ -47,8 +50,8 @@ export default function Awards() {
       style: 'border-amber-300/70 dark:border-amber-700/60 bg-amber-50/60 dark:bg-amber-950/20',
     },
     {
-      label: locale === 'tr' ? '2.lik' : '2nd Places',
-      value: secondPlaces,
+      label: locale === 'tr' ? '2.lik & 3.lük' : '2nd & 3rd Places',
+      value: podiumOthers,
       style: 'border-slate-300/80 dark:border-slate-600 bg-slate-100/85 dark:bg-slate-800/45',
     },
     {
@@ -122,7 +125,14 @@ export default function Awards() {
                     rel="noreferrer"
                     className="inline-flex mt-4 text-sm text-teal-700 dark:text-cyan-400 font-medium hover:underline"
                   >
-                    {locale === 'tr' ? 'Belgeyi göster' : 'Show credential'} →
+                    {item.link.includes('linkedin.com')
+                      ? locale === 'tr'
+                        ? 'LinkedIn paylaşımını aç'
+                        : 'View LinkedIn post'
+                      : locale === 'tr'
+                        ? 'Belgeyi göster'
+                        : 'Show credential'}{' '}
+                    →
                   </a>
                 ) : (
                   <Link

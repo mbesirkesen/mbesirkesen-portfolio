@@ -95,7 +95,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-400" />
               </span>
-              {locale === 'tr' ? 'Evatro · Software Engineer Intern' : 'Evatro · Software Engineer Intern'}
+              {locale === 'tr' ? 'Freelance Projelere Açık · Evatro Stajyer' : 'Available for Freelance · Evatro Intern'}
             </span>
             <span className="inline-flex rounded-full border border-slate-300/80 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/50 px-3 py-1 text-xs text-slate-600 dark:text-slate-300">
               {locale === 'tr' ? 'Fırat Üni. Yazılım Müh. (2027)' : 'Software Eng. @ Fırat Univ. (2027)'}
@@ -111,8 +111,8 @@ export default function Hero() {
 
           <p className="text-base md:text-[17px] text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
             {locale === 'tr'
-              ? 'Agentic AI, RAG ve full-stack ürünler geliştiren yazılım mühendisi adayı. Microsoft & AgeSA stajları, Evatro full-stack deneyimi, Parkçeyiz canlı ürünü ve hackathon birincilikleri.'
-              : 'Software engineering student building Agentic AI, RAG, and full-stack products — shaped by Microsoft & AgeSA internships, Evatro full-stack work, Parkçeyiz in production, and hackathon wins.'}
+              ? 'Prodüksiyon seviyesinde Agentic AI, RAG sistemleri ve modern full-stack web/mobil ürünler geliştiren yazılım mühendisi — Microsoft & AgeSA stajları, Evatro deneyimi, Parkçeyiz canlı ürünü ve hackathon birincilikleriyle.'
+              : 'AI & Full-Stack Software Engineer building production Agentic AI, RAG pipelines, and modern web & mobile products — backed by Microsoft & AgeSA internships, Evatro full-stack work, Parkçeyiz in production, and hackathon wins.'}
           </p>
 
           <div className="flex flex-wrap gap-2.5">
@@ -122,12 +122,12 @@ export default function Hero() {
             >
               {locale === 'tr' ? 'Projeleri Keşfet' : 'Explore Projects'} <ArrowRight size={16} />
             </Link>
-            <a
-              href="#contact"
+            <Link
+              to="/services"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300/90 dark:border-slate-600 bg-slate-50/85 dark:bg-slate-900/50 text-slate-800 dark:text-slate-100 hover:bg-white dark:hover:bg-slate-800 transition text-sm font-medium"
             >
-              {locale === 'tr' ? 'Benimle İletişime Geç' : 'Get In Touch'} <Mail size={16} />
-            </a>
+              {locale === 'tr' ? 'Hizmetler & Teklif Al' : 'Services & Hire Me'} <Mail size={16} />
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -178,25 +178,28 @@ export default function Hero() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-2.5">
-            {expertiseTracks.map((track) => (
-              <Link
-                key={track.category}
-                to={`/projects?category=${track.category}`}
-                className={`group block p-3 rounded-xl border border-slate-200/90 dark:border-slate-700/70 bg-slate-100/75 dark:bg-slate-800/60 transition hover:-translate-y-0.5 hover:shadow-md ${track.accent}`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                    {track.icon}
-                    {track.title[locale]}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 group-hover:text-teal-700 dark:group-hover:text-cyan-300">
-                    {countByCategory(track.category)} {locale === 'tr' ? 'proje' : 'projects'}
-                    <ArrowUpRight size={12} />
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{track.stack}</p>
-              </Link>
-            ))}
+            {expertiseTracks.map((track) => {
+              const count = countByCategory(track.category)
+              return (
+                <Link
+                  key={track.category}
+                  to={`/projects?category=${track.category}`}
+                  className={`group block p-3 rounded-xl border border-slate-200/90 dark:border-slate-700/70 bg-slate-100/75 dark:bg-slate-800/60 transition hover:-translate-y-0.5 hover:shadow-md ${track.accent}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100 min-w-0">
+                      {track.icon}
+                      <span className="truncate">{track.title[locale]}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400 group-hover:text-teal-700 dark:group-hover:text-cyan-300 whitespace-nowrap shrink-0">
+                      {count} {locale === 'tr' ? 'proje' : count === 1 ? 'project' : 'projects'}
+                      <ArrowUpRight size={12} />
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{track.stack}</p>
+                </Link>
+              )
+            })}
           </div>
 
           <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 dark:border-slate-800 text-center">

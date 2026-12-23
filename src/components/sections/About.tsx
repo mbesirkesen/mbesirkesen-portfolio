@@ -45,8 +45,8 @@ export default function About() {
       body: (
         <p className="mt-1.5 text-sm text-slate-700 dark:text-slate-200">
           {locale === 'tr'
-            ? 'Türkçe (anadil) · Arapça (B1–C) · İngilizce (A2–B1)'
-            : 'Turkish (native) · Arabic (B1–C) · English (A2–B1)'}
+            ? 'Türkçe (anadil) · Arapça · İngilizce (Çok dilli & RTL uyumlu)'
+            : 'Turkish · Arabic · English (Multilingual & RTL-ready)'}
         </p>
       ),
     },
@@ -103,8 +103,8 @@ export default function About() {
         <div className="space-y-3 text-slate-600 dark:text-slate-300 leading-relaxed">
           <p>
             {locale === 'tr'
-              ? 'Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim (2027 mezuniyet). Agentic AI, RAG mimarileri, fintech ve uçtan uca prodüksiyon projeleri geliştiriyorum; HSD Fırat Core Team üyesiyim.'
-              : 'I am a 4th-year Software Engineering student at Firat University (class of 2027). I build Agentic AI, RAG architectures, fintech, and end-to-end production projects, and I am a Core Team member at HSD Firat.'}
+              ? 'Fırat Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim (2027 mezuniyet). Agentic AI, RAG mimarileri, fintech ve uçtan uca prodüksiyon projeleri geliştiriyorum; Fırat Üniversitesi Milli Yetkinlik Hamlesi (MYH) Proje Komitesi Lideriyim (önceki dönem HSD Fırat Core Team).'
+              : 'I am a 4th-year Software Engineering student at Firat University (class of 2027). I build Agentic AI, RAG architectures, fintech, and end-to-end production projects, and I lead the Project Committee at the Fırat University Milli Yetkinlik Hamlesi (MYH) Student Community (formerly HSD Firat Core Team).'}
           </p>
           <p>
             {locale === 'tr'
