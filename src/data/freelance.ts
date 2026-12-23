@@ -8,8 +8,8 @@ export const CONTACT_EMAIL = 'kesenmuhammedbesir@gmail.com'
  * and the platform badges will automatically appear in the Services & Contact sections.
  */
 export const FREELANCE_LINKS = {
-  fiverr: '',
-  contra: '',
+  fiverr: 'https://www.fiverr.com/mbesirkesen',
+  contra: 'https://contra.com/mbesirkesen',
   upwork: '',
 }
 
